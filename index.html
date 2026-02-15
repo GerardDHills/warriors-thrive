@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Warriors Thrive™ — Sickle Cell Warriors Join Forces to Survive and Thrive!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --purple-deep: #1a0a3e;
+  --purple-mid: #2d1566;
+  --purple-light: #4a2094;
+  --gold: #f5a623;
+  --red-accent: #e74c3c;
+  --teal: #00c9a7;
+  --pink: #ff6b9d;
+  --blue: #4facfe;
+  --orange: #f7971e;
+  --green: #56ab2f;
+  --text-cream: #fef5e7;
+  --text-light: #e8d5f5;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  font-family: 'Fredoka', 'Quicksand', sans-serif;
+  background: var(--purple-deep);
+  color: var(--text-cream);
+  overflow-x: hidden;
+}
+
+/* ===== RAINBOW STRIPE BACKGROUND ===== */
+.rainbow-stripe-bg {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: -2;
+  background: linear-gradient(
+    90deg,
+    #e74c3c 0%, #c0392b 4%, #8e44ad 8%, #9b59b6 12%,
+    #2c3e50 16%, #2980b9 20%, #3498db 24%, #1abc9c 28%,
+    #16a085 32%, #27ae60 36%, #2ecc71 40%, #f1c40f 44%,
+    #f39c12 48%, #e67e22 52%, #d35400 56%, #e74c3c 60%,
+    #c0392b 64%, #8e44ad 68%, #2980b9 72%, #3498db 76%,
+    #1abc9c 80%, #27ae60 84%, #f1c40f 88%, #e67e22 92%,
+    #e74c3c 96%, #8e44ad 100%
+  );
+  opacity: 0.12;
+  filter: blur(2px);
+}
+
+/* ===== NAVIGATION ===== */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: rgba(26, 10, 62, 0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 3px solid var(--gold);
+  padding: 0 2rem;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+nav .nav-logo {
+  font-family: 'Bangers', cursive;
+  font-size: 1.8rem;
+  color: var(--gold);
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 0 var(--red-accent);
+  cursor: pointer;
+}
+
+nav .nav-logo span {
+  color: var(--red-accent);
+  text-shadow: 2px 2px 0 var(--gold);
+}
+
+nav .nav-links {
+  display: flex;
+  gap: 0.3rem;
+  list-style: none;
+}
+
+nav .nav-links a {
+  color: var(--text-cream);
+  text-decoration: none;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.5rem 1rem;
+  border-radius: 25px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+nav .nav-links a:hover {
+  background: rgba(245, 166, 35, 0.2);
+  color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  z-index: 1001;
+}
+.hamburger span {
+  width: 28px;
+  height: 3px;
+  background: var(--gold);
+  border-radius: 3px;
+  transition: 0.3s;
+}
+
+/* ===== HERO SECTION ===== */
+#home {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 100px 2rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+#home::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: 
+    radial-gradient(ellipse at 20% 50%, rgba(142, 68, 173, 0.3) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 50%, rgba(41, 128, 185, 0.3) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 100%, rgba(231, 76, 60, 0.2) 0%, transparent 50%);
+  z-index: 0;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--red-accent), var(--orange));
+  color: white;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.5rem 1.5rem;
+  border-radius: 50px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 1.5rem;
+  animation: pulse-badge 2s infinite;
+}
+
+@keyframes pulse-badge {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); box-shadow: 0 0 20px rgba(231,76,60,0.5); }
+}
+
+.hero-title {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  line-height: 0.95;
+  margin-bottom: 0.5rem;
+  text-shadow: 4px 4px 0 var(--red-accent), 8px 8px 0 rgba(0,0,0,0.3);
+}
+
+.hero-title .warriors { color: var(--gold); }
+.hero-title .thrive { 
+  color: var(--red-accent); 
+  text-shadow: 4px 4px 0 var(--gold), 8px 8px 0 rgba(0,0,0,0.3);
+  display: block;
+  font-size: 1.3em;
+}
+
+.hero-subtitle {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-weight: 500;
+  color: var(--text-light);
+  margin-bottom: 0.5rem;
+  opacity: 0.9;
+}
+
+.hero-author {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 1rem;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 2rem;
+  letter-spacing: 1px;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+
+.hero-stat {
+  background: rgba(255,255,255,0.08);
+  border: 2px solid rgba(245,166,35,0.3);
+  border-radius: 16px;
+  padding: 1rem 1.5rem;
+  min-width: 130px;
+}
+
+.hero-stat .stat-value {
+  font-family: 'Bangers', cursive;
+  font-size: 1.6rem;
+  color: var(--gold);
+}
+
+.hero-stat .stat-label {
+  font-size: 0.8rem;
+  opacity: 0.7;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-primary, .btn-secondary {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 1rem 2.5rem;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold), var(--orange));
+  color: var(--purple-deep);
+  box-shadow: 0 4px 20px rgba(245,166,35,0.4);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(245,166,35,0.6);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-cream);
+  border: 2px solid rgba(255,255,255,0.3);
+}
+
+.btn-secondary:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  transform: translateY(-3px);
+}
+
+/* ===== COVER IMAGE SECTION ===== */
+.hero-cover {
+  position: relative;
+  z-index: 1;
+  margin-top: 3rem;
+  max-width: 400px;
+}
+
+.hero-cover img {
+  width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(245,166,35,0.2);
+  transition: transform 0.3s ease;
+}
+
+.hero-cover img:hover {
+  transform: scale(1.03) rotate(-1deg);
+}
+
+/* ===== SECTION STYLES ===== */
+section {
+  padding: 6rem 2rem;
+  position: relative;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.section-header h2 {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  color: var(--gold);
+  text-shadow: 3px 3px 0 var(--red-accent);
+  margin-bottom: 0.5rem;
+}
+
+.section-header p {
+  font-size: 1.15rem;
+  color: var(--text-light);
+  max-width: 700px;
+  margin: 0 auto;
+  opacity: 0.85;
+}
+
+.section-divider {
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--gold), var(--red-accent));
+  border-radius: 2px;
+  margin: 1rem auto 0;
+}
+
+/* ===== BACKSTORY SECTION ===== */
+#about {
+  background: linear-gradient(180deg, rgba(45,21,102,0.5) 0%, rgba(26,10,62,0.8) 100%);
+}
+
+.about-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.about-text {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--text-light);
+}
+
+.about-text p {
+  margin-bottom: 1.5rem;
+}
+
+.about-text .highlight {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.about-author-card {
+  background: linear-gradient(135deg, rgba(74,32,148,0.6), rgba(45,21,102,0.8));
+  border: 2px solid rgba(245,166,35,0.3);
+  border-radius: 24px;
+  padding: 2.5rem;
+  text-align: center;
+}
+
+.about-author-card h3 {
+  font-family: 'Bangers', cursive;
+  font-size: 1.8rem;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+.about-author-card .author-title {
+  font-size: 0.9rem;
+  color: var(--pink);
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.about-author-card .author-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.about-author-card .tag {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(245,166,35,0.3);
+  border-radius: 20px;
+  padding: 0.4rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-cream);
+}
+
+.mission-quote {
+  font-family: 'Fredoka', sans-serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--gold);
+  text-align: center;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border-left: 4px solid var(--gold);
+  background: rgba(245,166,35,0.05);
+  border-radius: 0 12px 12px 0;
+}
+
+/* ===== CHARACTERS SECTION ===== */
+#characters {
+  background: linear-gradient(180deg, rgba(26,10,62,0.8) 0%, rgba(45,21,102,0.5) 100%);
+}
+
+.characters-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.character-card {
+  background: linear-gradient(145deg, rgba(74,32,148,0.5), rgba(26,10,62,0.8));
+  border: 2px solid rgba(245,166,35,0.15);
+  border-radius: 24px;
+  padding: 2rem;
+  text-align: center;
+  transition: all 0.4s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.character-card::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(circle, rgba(245,166,35,0.1) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.character-card:hover::before { opacity: 1; }
+
+.character-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3), 0 0 30px rgba(245,166,35,0.15);
+}
+
+.character-card img {
+  width: 180px;
+  height: 240px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 16px;
+  margin-bottom: 1rem;
+  transition: transform 0.4s;
+}
+
+.character-card:hover img {
+  transform: scale(1.05);
+}
+
+.character-card h3 {
+  font-family: 'Bangers', cursive;
+  font-size: 1.6rem;
+  color: var(--gold);
+  margin-bottom: 0.3rem;
+}
+
+.character-card .hb-type {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--pink);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 0.5rem;
+}
+
+.character-card .ability {
+  display: inline-block;
+  background: linear-gradient(135deg, rgba(231,76,60,0.3), rgba(142,68,173,0.3));
+  border: 1px solid rgba(231,76,60,0.3);
+  border-radius: 12px;
+  padding: 0.4rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-cream);
+  margin-bottom: 1rem;
+}
+
+.character-card .bio {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-light);
+  opacity: 0.85;
+}
+
+/* Villain card special */
+.character-card.villain {
+  border-color: rgba(0, 200, 167, 0.3);
+  background: linear-gradient(145deg, rgba(20,20,40,0.8), rgba(10,10,30,0.9));
+}
+
+.character-card.villain:hover {
+  border-color: var(--teal);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3), 0 0 30px rgba(0,200,167,0.2);
+}
+
+.character-card.villain h3 { color: var(--teal); }
+.character-card.villain .hb-type { color: var(--red-accent); }
+
+/* ===== HOW TO PLAY ===== */
+#howtoplay {
+  background: linear-gradient(180deg, rgba(45,21,102,0.5) 0%, rgba(26,10,62,0.9) 100%);
+}
+
+.howtoplay-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.game-overview {
+  background: linear-gradient(135deg, rgba(74,32,148,0.4), rgba(45,21,102,0.6));
+  border: 2px solid rgba(245,166,35,0.2);
+  border-radius: 24px;
+  padding: 3rem;
+  margin-bottom: 3rem;
+  text-align: center;
+}
+
+.game-overview p {
+  font-size: 1.15rem;
+  line-height: 1.9;
+  color: var(--text-light);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.game-steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+.game-step {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+  background: rgba(255,255,255,0.03);
+  border-radius: 20px;
+  padding: 2rem;
+  border-left: 4px solid var(--gold);
+  transition: all 0.3s;
+}
+
+.game-step:hover {
+  background: rgba(255,255,255,0.06);
+  transform: translateX(5px);
+}
+
+.game-step:nth-child(2) { border-left-color: var(--teal); }
+.game-step:nth-child(3) { border-left-color: var(--pink); }
+.game-step:nth-child(4) { border-left-color: var(--blue); }
+.game-step:nth-child(5) { border-left-color: var(--orange); }
+.game-step:nth-child(6) { border-left-color: var(--green); }
+
+.step-icon {
+  font-size: 2.5rem;
+  min-width: 60px;
+  text-align: center;
+}
+
+.step-content h3 {
+  font-family: 'Bangers', cursive;
+  font-size: 1.4rem;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+.step-content p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-light);
+  opacity: 0.85;
+}
+
+.game-info-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.info-card {
+  background: linear-gradient(135deg, rgba(74,32,148,0.4), rgba(45,21,102,0.6));
+  border: 1px solid rgba(245,166,35,0.2);
+  border-radius: 16px;
+  padding: 1.5rem;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.info-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-4px);
+}
+
+.info-card .icon { font-size: 2rem; margin-bottom: 0.5rem; }
+
+.info-card h4 {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  color: var(--gold);
+  font-size: 1.1rem;
+  margin-bottom: 0.3rem;
+}
+
+.info-card p {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  opacity: 0.8;
+}
+
+/* ===== SHOP ===== */
+#shop {
+  background: linear-gradient(180deg, rgba(26,10,62,0.9) 0%, rgba(45,21,102,0.5) 100%);
+}
+
+.shop-content {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.shop-card {
+  background: linear-gradient(135deg, rgba(74,32,148,0.5), rgba(45,21,102,0.7));
+  border: 2px solid rgba(245,166,35,0.3);
+  border-radius: 28px;
+  padding: 3rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.shop-card::after {
+  content: '';
+  position: absolute;
+  top: -2px; right: -2px;
+  background: linear-gradient(135deg, var(--gold), var(--red-accent));
+  padding: 0.6rem 2rem;
+  font-family: 'Bangers', cursive;
+  font-size: 1rem;
+  color: white;
+  border-radius: 0 26px 0 16px;
+}
+
+.shop-card h3 {
+  font-family: 'Bangers', cursive;
+  font-size: 2.2rem;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+
+.shop-card p {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--text-light);
+  margin-bottom: 2rem;
+}
+
+.shop-card .btn-primary {
+  font-size: 1.2rem;
+  padding: 1.2rem 3rem;
+}
+
+/* ===== CONTACT ===== */
+#contact {
+  background: linear-gradient(180deg, rgba(45,21,102,0.5) 0%, rgba(26,10,62,1) 100%);
+}
+
+.contact-content {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.contact-content p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--text-light);
+  margin-bottom: 2rem;
+}
+
+.contact-links {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255,255,255,0.08);
+  border: 2px solid rgba(245,166,35,0.2);
+  border-radius: 16px;
+  padding: 1rem 2rem;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--text-cream);
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.contact-link:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.contact-link .link-icon { font-size: 1.4rem; }
+
+.arcov-banner {
+  margin-top: 3rem;
+  background: linear-gradient(135deg, rgba(0,201,167,0.15), rgba(79,172,254,0.15));
+  border: 2px solid rgba(0,201,167,0.3);
+  border-radius: 20px;
+  padding: 2rem;
+}
+
+.arcov-banner h3 {
+  font-family: 'Bangers', cursive;
+  font-size: 1.5rem;
+  color: var(--teal);
+  margin-bottom: 0.5rem;
+}
+
+.arcov-banner p {
+  font-size: 0.95rem;
+  color: var(--text-light);
+  opacity: 0.8;
+  margin-bottom: 0;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: rgba(10,5,30,0.9);
+  border-top: 3px solid var(--gold);
+  padding: 2rem;
+  text-align: center;
+}
+
+footer .footer-logo {
+  font-family: 'Bangers', cursive;
+  font-size: 1.5rem;
+  color: var(--gold);
+  text-shadow: 2px 2px 0 var(--red-accent);
+  margin-bottom: 0.5rem;
+}
+
+footer p {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  opacity: 0.6;
+}
+
+/* ===== FLOATING PARTICLES ===== */
+.particle {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.15;
+}
+
+.particle-1 {
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, var(--pink), transparent);
+  top: 20%; left: -5%;
+  animation: float1 15s ease-in-out infinite;
+}
+
+.particle-2 {
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, var(--blue), transparent);
+  top: 60%; right: -3%;
+  animation: float2 20s ease-in-out infinite;
+}
+
+.particle-3 {
+  width: 250px; height: 250px;
+  background: radial-gradient(circle, var(--gold), transparent);
+  bottom: 10%; left: 30%;
+  animation: float3 18s ease-in-out infinite;
+}
+
+@keyframes float1 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(40px, -60px); }
+}
+@keyframes float2 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-50px, 40px); }
+}
+@keyframes float3 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(30px, -40px); }
+}
+
+/* ===== SCROLL ANIMATIONS ===== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .characters-grid {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+  .game-step {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  nav .nav-links {
+    display: none;
+    position: fixed;
+    top: 76px; left: 0; right: 0;
+    background: rgba(26, 10, 62, 0.98);
+    flex-direction: column;
+    padding: 1rem;
+    border-bottom: 3px solid var(--gold);
+  }
+  nav .nav-links.open { display: flex; }
+  nav .nav-links a {
+    padding: 1rem;
+    text-align: center;
+    border-radius: 12px;
+  }
+  .hamburger { display: flex; }
+  .hero-stats { gap: 1rem; }
+  .hero-stat { min-width: 100px; padding: 0.8rem 1rem; }
+  section { padding: 4rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Floating particles -->
+<div class="particle particle-1"></div>
+<div class="particle particle-2"></div>
+<div class="particle particle-3"></div>
+<div class="rainbow-stripe-bg"></div>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-logo" onclick="scrollToSection('home')">WARRIORS <span>THRIVE</span>™</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home" onclick="closeNav()">Home</a></li>
+    <li><a href="#about" onclick="closeNav()">About</a></li>
+    <li><a href="#characters" onclick="closeNav()">Characters</a></li>
+    <li><a href="#howtoplay" onclick="closeNav()">How to Play</a></li>
+    <li><a href="#shop" onclick="closeNav()">Shop</a></li>
+    <li><a href="#contact" onclick="closeNav()">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-content">
+    <div class="hero-badge">🩸 The World's First Team-Based Sickle Cell Board Game</div>
+    <h1 class="hero-title">
+      <span class="warriors">Warriors</span>
+      <span class="thrive">Thrive</span>
+    </h1>
+    <p class="hero-subtitle">Sickle Cell Warriors Join Forces to Survive and Thrive!</p>
+    <p class="hero-author">By Gerard D. Hills, M.D.</p>
+    
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="stat-value">2–8</div>
+        <div class="stat-label">Players</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-value">30–45</div>
+        <div class="stat-label">Minutes</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-value">Ages 8+</div>
+        <div class="stat-label">Age Range</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-value">Co-op</div>
+        <div class="stat-label">Play Style</div>
+      </div>
+    </div>
+
+    <div class="hero-buttons">
+      <a href="#shop" class="btn-primary">🛒 Get the Game</a>
+      <a href="#howtoplay" class="btn-secondary">▶ Learn to Play</a>
+    </div>
+  </div>
+
+  <div class="hero-cover">
+    <img src="images/cover.png" alt="Warriors Thrive Box Cover">
+  </div>
+</section>
+
+<!-- ABOUT / STORY -->
+<section id="about">
+  <div class="section-header fade-in">
+    <h2>The Story Behind the Game</h2>
+    <p>A physician-scientist's mission to educate, empower, and inspire through play</p>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-text fade-in">
+      <p>In <span class="highlight">Warriors Thrive</span>, the stakes are high as players step into the shoes of Dr. Amos, a dedicated physician-scientist, Dr. Kim, a compassionate nursing expert, and their talented team of young warriors, each grappling with the realities of sickle cell disease.</p>
+      <p>Armed with unique gifts and an unyielding warrior spirit, these brilliant children, ages 8 to 17, set out to reclaim their stolen hopes from a shadowy organization that has seized their research lab, <span class="highlight">"The Society"</span>. With a mystery cure just within reach, they embark on a perilous mission to gather vital health crystals, navigating locked rooms filled with challenges tied to sickle cell disease, while confronting cultural barriers and their own pain crises.</p>
+      <p>The journey is not just about retrieving the cure; it's a quest for <span class="highlight">empowerment and education</span>, inspiring players to understand the complexities of sickle cell disease and the importance of community.</p>
+
+      <div class="mission-quote">
+        "This game was made with sickle cell warriors, their families, and their healthcare providers in mind."
+        <br>— Gerard D. Hills, M.D.
+      </div>
+    </div>
+
+    <div class="about-author-card fade-in">
+      <h3>Gerard D. Hills, M.D.</h3>
+      <p class="author-title">Author & Game Designer</p>
+      <div class="author-tags">
+        <span class="tag">🩺 Physician-Scientist</span>
+        <span class="tag">🧬 Sickle Cell Research</span>
+        <span class="tag">🤖 A.I. Research</span>
+        <span class="tag">📚 Educator</span>
+        <span class="tag">🎮 Gamer & Creative</span>
+        <span class="tag">🏥 Pediatric Hematologist</span>
+      </div>
+      <p style="margin-top:1.5rem; font-size:0.9rem; line-height:1.6; color:var(--text-light); opacity:0.8;">
+        Dr. Hills developed Warriors Thrive to connect clinical expertise with the real-life experiences of those living with sickle cell disease. As a pediatric hematologist, he saw the medical and emotional challenges his patients faced, often while educating others. The game aims to relieve this pressure, encouraging families and communities to learn together through storytelling and strategy.
+      </p>
+      <p style="margin-top:1rem; font-size:0.85rem; color:var(--gold); font-weight:600;">
+        Mission: It's Cool to Be Smart!
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CHARACTERS -->
+<section id="characters">
+  <div class="section-header fade-in">
+    <h2>Meet the Warriors</h2>
+    <p>Eight unique characters, each with their own story, hemoglobin type, and special ability</p>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="characters-grid">
+
+    <div class="character-card fade-in">
+      <img src="images/theo.png" alt="Theo">
+      <h3>Theo</h3>
+      <div class="hb-type">HB SC</div>
+      <div class="ability">🔓 Unlocks Doors</div>
+      <p class="bio">Theo is an 8-year-old with a brilliant mind and a passion for video games, dreaming of becoming an engineer one day. Despite living with sickle cell, his warrior spirit helps him unlock doors in this game.</p>
+    </div>
+
+    <div class="character-card fade-in">
+      <img src="images/luciana.png" alt="Luciana">
+      <h3>Luciana</h3>
+      <div class="hb-type">HB SB0</div>
+      <div class="ability">🚧 Breaks Barriers</div>
+      <p class="bio">Luciana is a vibrant 7-year-old with a passion for fashion and a fiercely kind attitude. She is bilingual and resilient. She dreams of becoming a fashion designer, using her warrior strength to break cultural barriers.</p>
+    </div>
+
+    <div class="character-card fade-in">
+      <img src="images/ritika.png" alt="Ritika">
+      <h3>Ritika</h3>
+      <div class="hb-type">HB SD-PUNJAB</div>
+      <div class="ability">💎 All Players Get a Health Crystal</div>
+      <p class="bio">Ritika is an ambitious 8-year-old with a passion for biology and a dream of becoming a sickle cell researcher. With her quick wit and warrior spirit, she navigates the challenges of her condition and brings healing to all of her friends.</p>
+    </div>
+
+    <div class="character-card fade-in">
+      <img src="images/malcolm.png" alt="Malcolm">
+      <h3>Malcolm</h3>
+      <div class="hb-type">HB SS</div>
+      <div class="ability">💚 All Players in Lab Rooms Can Heal</div>
+      <p class="bio">Malcolm is a 14-year-old aspiring writer with a passion for literature, particularly the works of great African American authors and poets. His remarkable intelligence and warrior spirit empower him to heal himself and his friends.</p>
+    </div>
+
+    <div class="character-card fade-in">
+      <img src="images/tasha.png" alt="Tasha">
+      <h3>Tasha</h3>
+      <div class="hb-type">HB SS</div>
+      <div class="ability">⚡ Can Heal From Two Crises Per Lab Room</div>
+      <p class="bio">Tasha, a 14-year-old with a twin brother named Malcolm, is a bright and ambitious young woman aspiring to become a doctor, driven by her passion for medicine. Her warrior spirit empowers her to heal quickly.</p>
+    </div>
+
+    <div class="character-card fade-in">
+      <img src="images/krystal.png" alt="Krystal">
+      <h3>Krystal</h3>
+      <div class="hb-type">HB SB-THAL+</div>
+      <div class="ability">🌀 Teleports Health Crystals</div>
+      <p class="bio">Krystal is a determined 16-year-old who excels in both academics and the arts, with a particular love for music, dance, mathematics, and physics. Her warrior spirit empowers her to chase her dream of becoming an inventor.</p>
+    </div>
+
+    <div class="character-card fade-in">
+      <img src="images/dr_kim.png" alt="Dr. Kim">
+      <h3>Dr. Kim</h3>
+      <div class="hb-type">HB AS</div>
+      <div class="ability">🛡️ Blocks a Warrior From a Pain Crisis</div>
+      <p class="bio">Dr. Kim, a dedicated nurse with a doctorate in nursing, is not only passionate about caring for her patients with sickle cell disease but is also a carrier of the sickle cell trait herself. She's on a mission to uncover a mystery cure.</p>
+    </div>
+
+    <div class="character-card fade-in">
+      <img src="images/dr_amos.png" alt="Dr. Amos">
+      <h3>Dr. Amos</h3>
+      <div class="hb-type">HB AA</div>
+      <div class="ability">🧬 Can Stop Disease Progression</div>
+      <p class="bio">Dr. Amos is a visionary physician-scientist dedicated to unraveling the complexities of sickle cell disease through the integration of computer science and medicine. He has assembled a team of warriors to accelerate the search for a groundbreaking cure.</p>
+    </div>
+
+    <div class="character-card villain fade-in">
+      <img src="images/the_society_agents.png" alt="The Society">
+      <h3>The Society</h3>
+      <div class="hb-type">⚠️ The Antagonist</div>
+      <div class="ability">👁️ Shadowy Organization</div>
+      <p class="bio">A shadowy organization representing real-world barriers faced by those with sickle cell disease. They have seized the research lab and stand between the warriors and the mystery cure. Can you overcome The Society in the final showdown?</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW TO PLAY -->
+<section id="howtoplay">
+  <div class="section-header fade-in">
+    <h2>How to Play</h2>
+    <p>A cooperative adventure where teamwork and knowledge are your greatest weapons</p>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="howtoplay-container">
+    <div class="game-overview fade-in">
+      <p>In Warriors Thrive, 2–8 players become warriors navigating Dr. Amos' stolen research lab that symbolizes the progression of sickle cell disease across the world. Each player must collect and deliver three health crystals to the hospital outside the lab, using their character's special abilities to overcome challenges rooted in both the science and lived experience of the disease. Along the way, players answer critical questions, face pain crises, and confront The Society — a shadowy organization representing real-world barriers.</p>
+    </div>
+
+    <div class="game-info-cards fade-in">
+      <div class="info-card">
+        <div class="icon">💎</div>
+        <h4>Health Crystals</h4>
+        <p>Collect 3 crystals each and deliver them to the hospital</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🎯</div>
+        <h4>Warrior Cards</h4>
+        <p>Answer sickle cell questions to earn crystals and activate abilities</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🌪️</div>
+        <h4>Crisis Cards</h4>
+        <p>Face pain crises and societal barriers that threaten your progress</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🧪</div>
+        <h4>Lab Rooms</h4>
+        <p>Navigate 6 rooms representing organs affected by sickle cell</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🔮</div>
+        <h4>Mystery Cure</h4>
+        <p>Unlocked after delivering all health crystals to the hospital</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">👥</div>
+        <h4>Final Showdown</h4>
+        <p>Face "The Society" together in the ultimate challenge to win</p>
+      </div>
+    </div>
+
+    <div class="game-steps fade-in" style="margin-top: 3rem;">
+      <div class="game-step">
+        <div class="step-icon">🎬</div>
+        <div class="step-content">
+          <h3>1. Start at the Lab Entrance</h3>
+          <p>All players line up off the board at the lab door labeled "IN". The youngest player goes first, then play continues to the left. Players take turns using the spinner to move and gather green health crystals while battling crises.</p>
+        </div>
+      </div>
+
+      <div class="game-step">
+        <div class="step-icon">🎡</div>
+        <div class="step-content">
+          <h3>2. Spin & Move</h3>
+          <p>The spinner determines movement (up to 8 spaces). Players can move forward or backward but cannot occupy the same space unless in a lab room. Landing on a warrior symbol means answering a sickle cell question. Landing on a crisis symbol means drawing a crisis card.</p>
+        </div>
+      </div>
+
+      <div class="game-step">
+        <div class="step-icon">💎</div>
+        <div class="step-content">
+          <h3>3. Earn Health Crystals</h3>
+          <p>Correctly answer Warrior Card questions about sickle cell disease to earn health crystals and activate your character's special ability. Crystals are held on your player mat until delivered to the hospital. Each player needs to deliver 3 crystals total.</p>
+        </div>
+      </div>
+
+      <div class="game-step">
+        <div class="step-icon">⚔️</div>
+        <div class="step-content">
+          <h3>4. Battle Crises in Lab Rooms</h3>
+          <p>When landing in a lab room, you must fight crisis tokens by answering Warrior Card questions. If three crisis tokens accumulate in one lab room, a disease progression token is added. If all six lab rooms get disease progression tokens, the team loses!</p>
+        </div>
+      </div>
+
+      <div class="game-step">
+        <div class="step-icon">🔮</div>
+        <div class="step-content">
+          <h3>5. Unlock the Mystery Cure</h3>
+          <p>Once all health crystals are delivered to the hospital, the Mystery Cure is unlocked. The player delivering the last crystal moves to the first blue space nearest the Mystery Cure area, preparing for the final challenge.</p>
+        </div>
+      </div>
+
+      <div class="game-step">
+        <div class="step-icon">🏆</div>
+        <div class="step-content">
+          <h3>6. Face The Society — Final Showdown!</h3>
+          <p>All players freeze while the player with the cure races to the hospital. Each round, every player must answer a Warrior Card. Only one missed answer per round is allowed. If the cure reaches the hospital, the team wins and everyone yells "Warriors Thrive!"</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOP -->
+<section id="shop">
+  <div class="section-header fade-in">
+    <h2>Get the Game!</h2>
+    <p>Bring Warriors Thrive to your family, classroom, or clinic</p>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="shop-content fade-in">
+    <div class="shop-card">
+      <h3>Warriors Thrive™ Board Game</h3>
+      <p>The world's first team-based sickle cell board game. Ideal for families, patients, classrooms, and clinics. Features 8 unique characters, warrior and crisis cards, a game board with 6 lab rooms representing organs affected by sickle cell disease, and a mystery cure to discover together.</p>
+      <p style="font-size:0.9rem; opacity:0.7;">2–8 Players • Ages 8+ • 30–45 Minutes • Cooperative Play</p>
+      <a href="#contact" class="btn-primary" style="margin-top:1.5rem;">📧 Inquire to Purchase</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header fade-in">
+    <h2>Get in Touch</h2>
+    <p>Interested in Warriors Thrive? We'd love to hear from you.</p>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="contact-content fade-in">
+    <p>Whether you're a family looking to learn together, an educator wanting to bring sickle cell awareness to your classroom, a healthcare provider interested in patient education, or a potential partner — we're here to connect.</p>
+    
+    <div class="contact-links">
+      <a href="mailto:contact@warriorsthrive.com" class="contact-link">
+        <span class="link-icon">✉️</span>
+        Email Us
+      </a>
+      <a href="#" class="contact-link">
+        <span class="link-icon">📱</span>
+        Follow Us
+      </a>
+    </div>
+
+    <div class="arcov-banner">
+      <h3>A Hills Games Medical Entertainment Production</h3>
+      <p>Warriors Thrive is part of a larger mission to create culturally-relevant, medically accurate games and media. Stay tuned for more from Arcov Enterprises — coming soon!</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">WARRIORS THRIVE™</div>
+  <p>© 2025 Gerard D. Hills, M.D. — Hills Games Medical Entertainment. All rights reserved.</p>
+  <p style="margin-top:0.5rem;">Sickle Cell Warriors Join Forces to Survive and Thrive!</p>
+</footer>
+
+<script>
+// Mobile nav toggle
+function toggleNav() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+function closeNav() {
+  document.getElementById('navLinks').classList.remove('open');
+}
+function scrollToSection(id) {
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+  closeNav();
+}
+
+// Scroll reveal animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, index) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => {
+        entry.target.classList.add('visible');
+      }, index * 100);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Smooth parallax on hero
+window.addEventListener('scroll', () => {
+  const scrolled = window.scrollY;
+  const hero = document.querySelector('.hero-cover');
+  if (hero && scrolled < window.innerHeight) {
+    hero.style.transform = `translateY(${scrolled * 0.15}px)`;
+  }
+});
+</script>
+
+</body>
+</html>
